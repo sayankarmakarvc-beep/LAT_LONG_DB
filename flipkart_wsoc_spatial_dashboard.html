@@ -241,7 +241,7 @@
 
     /* CENTER & KPIS */
     main.center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-    .kpis { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px 12px 0; }
+    .kpis { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 12px 12px 0; }
     .kpi {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
       padding: 9px 13px; border-top: 3px solid var(--accent); cursor: pointer;
@@ -500,6 +500,7 @@
       <div class="kpi" id="card-kpi-all" title="Click to show all"><div class="t">Filtered shipments</div><div class="v" id="kpi-total"></div><div class="s" id="kpi-od"></div></div>
       <div class="kpi ok" id="card-kpi-gen" style="cursor:default"><div class="t">Delivered</div><div class="v" id="kpi-del" style="color:var(--ok)"></div><div class="s" id="kpi-del-pct"></div></div>
       <div class="kpi warn" id="card-kpi-mis" title="Click to filter To be misrouted"><div class="t">To be misrouted</div><div class="v" id="kpi-mis" style="color:var(--warn)"></div><div class="s" id="kpi-same"></div></div>
+      <div class="kpi bad" style="cursor:default"><div class="t">Fake flag</div><div class="v" id="kpi-fake" style="color:var(--bad)"></div><div class="s" id="kpi-fake-pct"></div></div>
       <div class="kpi yel"><div class="t">Avg distance</div><div class="v" id="kpi-dist"></div><div class="s" id="kpi-med"></div></div>
     </div>
 
@@ -666,7 +667,7 @@ function applyFilters(autoFit) {
   $('cap-label').textContent = fmt(+el.cap.value);
 
   filtered = [];
-  let del = 0, mis = 0, same = 0, od = 0, dsum = 0;
+  let del = 0, mis = 0, same = 0, od = 0, dsum = 0, fake = 0;
   const dvals = [], hubs = new Map(), dates = new Map();
 
   for (let i = 0; i < ROWS.length; i++) {
@@ -686,6 +687,7 @@ function applyFilters(autoFit) {
     if (d) { del++; dates.set(d, (dates.get(d) || 0) + 1); }
     const a = META.acts[r[2]];
     if (a === MIS) mis++; else if (a === SAME) same++;
+    if (r[1] === 1) fake++;
     if (r[6] !== null && r[8] !== null) od++;
     if (r[10] !== null) { dsum += r[10]; dvals.push(r[10]); }
     const hn = META.marked_hubs[r[4]];
@@ -696,6 +698,7 @@ function applyFilters(autoFit) {
   $('kpi-total').textContent = fmt(n);   $('kpi-od').textContent = `${fmt(od)} with origin + dest`;
   $('kpi-del').textContent = fmt(del);   $('kpi-del-pct').textContent = pct(del) + ' of filtered';
   $('kpi-mis').textContent = fmt(mis);   $('kpi-same').textContent = `${fmt(same)} by same hub`;
+  $('kpi-fake').textContent = fmt(fake); $('kpi-fake-pct').textContent = pct(fake) + ' of filtered';
   dvals.sort((a, b) => a - b);
   $('kpi-dist').textContent = (dvals.length ? dsum / dvals.length : 0).toFixed(1) + ' km';
   $('kpi-med').textContent = 'Median ' + (dvals.length ? dvals[dvals.length >> 1] : 0).toFixed(2) + ' km';
