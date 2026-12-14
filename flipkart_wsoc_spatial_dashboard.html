@@ -12,15 +12,23 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
-      --bg: #080c14;
-      --panel: #0f1623;
-      --panel-glass: rgba(15, 22, 35, 0.86);
-      --card: #151e2f;
-      --card-hover: #1c273d;
-      --border: #233047;
+      --bg: #060912;
+      --bg-blobs:
+        radial-gradient(60vw 55vh at 8% 12%, rgba(59, 130, 246, 0.42), transparent 70%),
+        radial-gradient(55vw 50vh at 92% 18%, rgba(139, 92, 246, 0.34), transparent 70%),
+        radial-gradient(60vw 55vh at 70% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
+        radial-gradient(45vw 45vh at 15% 95%, rgba(236, 72, 153, 0.18), transparent 70%);
+      --panel: rgba(22, 32, 54, 0.38);
+      --panel-glass: rgba(22, 32, 54, 0.42);
+      --card: rgba(255, 255, 255, 0.07);
+      --card-hover: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.16);
       --text: #f1f5f9;
-      --muted: #8b9bb4;
-      --input: #0b101b;
+      --muted: #a3b2c8;
+      --input: rgba(255, 255, 255, 0.07);
+      --solid: #151e2f;
+      --glass-hi: rgba(255, 255, 255, 0.28);
+      --glass-lo: rgba(255, 255, 255, 0.04);
       --accent: #3b82f6;
       --accent-soft: rgba(59, 130, 246, 0.16);
       --ok: #10b981;
@@ -32,15 +40,23 @@
       --map-bg: #090d16;
     }
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --panel: #ffffff;
-      --panel-glass: rgba(255, 255, 255, 0.90);
-      --card: #f8fafc;
-      --card-hover: #eef2f6;
-      --border: #cbd5e1;
+      --bg: #e8eef7;
+      --bg-blobs:
+        radial-gradient(60vw 55vh at 8% 12%, rgba(59, 130, 246, 0.38), transparent 70%),
+        radial-gradient(55vw 50vh at 92% 18%, rgba(168, 85, 247, 0.28), transparent 70%),
+        radial-gradient(60vw 55vh at 70% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
+        radial-gradient(45vw 45vh at 15% 95%, rgba(251, 146, 60, 0.26), transparent 70%);
+      --panel: rgba(255, 255, 255, 0.45);
+      --panel-glass: rgba(255, 255, 255, 0.55);
+      --card: rgba(255, 255, 255, 0.50);
+      --card-hover: rgba(255, 255, 255, 0.80);
+      --border: rgba(15, 23, 42, 0.12);
       --text: #0f172a;
-      --muted: #64748b;
-      --input: #ffffff;
+      --muted: #475569;
+      --input: rgba(255, 255, 255, 0.55);
+      --solid: #f8fafc;
+      --glass-hi: rgba(255, 255, 255, 0.95);
+      --glass-lo: rgba(255, 255, 255, 0.20);
       --accent: #2874f0;
       --accent-soft: rgba(40, 116, 240, 0.12);
       --ok: #059669;
@@ -55,7 +71,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: var(--bg);
+      background: var(--bg-blobs), var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       font-size: 13px;
@@ -328,7 +345,9 @@
     .list { display: flex; flex-direction: column; gap: 7px; overflow-y: auto; min-height: 140px; flex: 1; padding-right: 2px; }
     .ship {
       background: var(--card); border: 1px solid var(--border); border-left: 3.5px solid var(--ok);
-      border-radius: 9px; padding: 9px 11px; cursor: pointer; transition: all 0.14s ease;
+      border-radius: 9px; padding: 9px 11px; cursor: pointer;
+      transition: background 0.14s ease, transform 0.14s ease, border-color 0.14s ease;
+      content-visibility: auto; contain-intrinsic-size: auto 68px;
     }
     .ship:hover { background: var(--card-hover); transform: translateX(2px); }
     .ship.active {
@@ -365,6 +384,32 @@
       border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .iw .nav button:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* LIQUID GLASS */
+    :root { --glass-edge: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), inset 1px 0 0 var(--glass-lo), inset -1px 0 0 var(--glass-lo); }
+    header.topbar, aside.panel, .kpi, .dock, .map-tip, .sel-banner, .suggest, .leaflet-popup-content-wrapper {
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      background-image: linear-gradient(135deg, var(--glass-lo), transparent 45%, var(--glass-lo));
+      box-shadow: var(--glass-edge), var(--shadow);
+    }
+    .leaflet-popup-content-wrapper { box-shadow: var(--glass-edge), var(--shadow) !important; }
+    .kpi:hover, .kpi.yel:hover { box-shadow: var(--glass-edge), 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .card, .ship, .btn, .seg, .theme-switch, select, input[type=text], .hub-search input[type=text] {
+      box-shadow: var(--glass-edge);
+    }
+    .ship.active { box-shadow: var(--glass-edge), 0 0 0 1px var(--accent); }
+    select:focus, input[type=text]:focus, .hub-search input[type=text]:focus { box-shadow: var(--glass-edge), 0 0 0 3px var(--accent-soft); }
+    .card, .kpi, .map-wrap { border-radius: 16px; }
+    .dock, .map-tip { border-radius: 14px; }
+    .btn, .ship, .seg { border-radius: 12px; }
+    .btn.primary, .seg button.active, .theme-pill {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 12px rgba(40, 116, 240, 0.35);
+    }
+    .map-wrap { box-shadow: var(--glass-edge), var(--shadow); }
+    select option { background: var(--solid); color: var(--text); }
+    aside.panel, .list, .suggest { overscroll-behavior: contain; }
 
     @media (max-width: 1280px) {
       .workspace { grid-template-columns: 255px 1fr 295px; }
@@ -701,7 +746,7 @@ function fitTo(pts) {
 
 /* ---------- CANVAS OVERLAY ---------- */
 const cv = $('overlay'), ctx = cv.getContext('2d');
-let W = 0, H = 0, raf = 0;
+let W = 0, H = 0, raf = 0, moving = false, settle = 0;
 function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1, r = $('map-wrap').getBoundingClientRect();
   W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
@@ -730,7 +775,7 @@ const ramp = (() => {
 const hc = document.createElement('canvas'), hx = hc.getContext('2d', { willReadFrequently: true });
 
 function drawHeat(v) {
-  const s = 0.5, w = Math.ceil(W * s), h = Math.ceil(H * s);
+  const s = moving ? 0.25 : 0.5, w = Math.ceil(W * s), h = Math.ceil(H * s);
   if (hc.width !== w || hc.height !== h) { hc.width = w; hc.height = h; }
   hx.clearRect(0, 0, w, h);
   const rad = 14;
@@ -1136,7 +1181,8 @@ function applyBase() {
 }
 function initMap() {
   const INDIA = [[6.5, 68], [37.5, 97.5]];
-  map = L.map('map', { center: [22.5, 82.5], zoom: 5, minZoom: 5, maxBounds: INDIA, maxBoundsViscosity: 1, zoomAnimation: false, closePopupOnClick: false });
+  map = L.map('map', { center: [22.5, 82.5], zoom: 5, minZoom: 5, maxBounds: INDIA, maxBoundsViscosity: 1, zoomAnimation: false, closePopupOnClick: false,
+    zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 100, wheelDebounceTime: 12 });
   popup = L.popup({ maxWidth: 360 });
   map.on('popupclose', () => {
     selected = -1;
@@ -1144,8 +1190,16 @@ function initMap() {
     highlightCard(-1);
     scheduleDraw();
   });
-  map.on('move zoom', scheduleDraw);
-  map.on('mousemove', onMapMove);
+  map.on('move zoom', () => {
+    moving = true; clearTimeout(settle);
+    settle = setTimeout(() => { moving = false; scheduleDraw(); }, 150);
+    scheduleDraw();
+  });
+  let hoverEv = null;
+  map.on('mousemove', e => {  // throttle O(n) hit-test to one per frame
+    if (!hoverEv) requestAnimationFrame(() => { const ev = hoverEv; hoverEv = null; onMapMove(ev); });
+    hoverEv = e;
+  });
   map.on('mouseout', () => { $('map-tip').classList.remove('show'); hovered = null; scheduleDraw(); });
   map.on('click', onMapClick);
   applyBase();
