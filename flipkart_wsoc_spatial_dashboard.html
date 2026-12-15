@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,67 +12,56 @@
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
-      --bg: #060912;
-      --bg-blobs:
-        radial-gradient(60vw 55vh at 8% 12%, rgba(59, 130, 246, 0.42), transparent 70%),
-        radial-gradient(55vw 50vh at 92% 18%, rgba(139, 92, 246, 0.34), transparent 70%),
-        radial-gradient(60vw 55vh at 70% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
-        radial-gradient(45vw 45vh at 15% 95%, rgba(236, 72, 153, 0.18), transparent 70%);
-      --panel: rgba(22, 32, 54, 0.38);
-      --panel-glass: rgba(22, 32, 54, 0.42);
-      --card: rgba(255, 255, 255, 0.07);
-      --card-hover: rgba(255, 255, 255, 0.13);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f1f5f9;
-      --muted: #a3b2c8;
-      --input: rgba(255, 255, 255, 0.07);
-      --solid: #151e2f;
-      --glass-hi: rgba(255, 255, 255, 0.28);
-      --glass-lo: rgba(255, 255, 255, 0.04);
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --ok: #10b981;
-      --bad: #ef4444;
-      --warn: #f59e0b;
-      --origin: #38bdf8;
-      --yellow: #ffe500;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      --map-bg: #090d16;
+      --bg: #f5f5f7;
+      --bg-blobs: none;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-glass: rgba(255, 255, 255, 0.94);
+      --card: #fff;
+      --card-hover: #f5f8fc;
+      --border: #e5e5ea;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --input: #f5f5f7;
+      --solid: #fff;
+      --glass-hi: rgba(255, 255, 255, 0.7);
+      --glass-lo: transparent;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --ok: #16834a;
+      --bad: #d93025;
+      --warn: #b76e00;
+      --origin: #0071e3;
+      --yellow: #b76e00;
+      --shadow: 0 8px 28px rgba(29, 29, 31, 0.08);
+      --map-bg: #e9edf2;
     }
-    [data-theme="light"] {
-      --bg: #e8eef7;
-      --bg-blobs:
-        radial-gradient(60vw 55vh at 8% 12%, rgba(59, 130, 246, 0.38), transparent 70%),
-        radial-gradient(55vw 50vh at 92% 18%, rgba(168, 85, 247, 0.28), transparent 70%),
-        radial-gradient(60vw 55vh at 70% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
-        radial-gradient(45vw 45vh at 15% 95%, rgba(251, 146, 60, 0.26), transparent 70%);
-      --panel: rgba(255, 255, 255, 0.45);
-      --panel-glass: rgba(255, 255, 255, 0.55);
-      --card: rgba(255, 255, 255, 0.50);
-      --card-hover: rgba(255, 255, 255, 0.80);
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0f172a;
-      --muted: #475569;
-      --input: rgba(255, 255, 255, 0.55);
-      --solid: #f8fafc;
-      --glass-hi: rgba(255, 255, 255, 0.95);
-      --glass-lo: rgba(255, 255, 255, 0.20);
-      --accent: #2874f0;
-      --accent-soft: rgba(40, 116, 240, 0.12);
-      --ok: #059669;
-      --bad: #dc2626;
-      --warn: #d97706;
-      --origin: #0284c7;
-      --yellow: #f5c400;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-      --map-bg: #e2e8f0;
+    [data-theme="dark"] {
+      --bg: #151517;
+      --panel: rgba(30, 30, 32, 0.96);
+      --panel-glass: rgba(30, 30, 32, 0.96);
+      --card: #242426;
+      --card-hover: #303033;
+      --border: #3a3a3c;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --input: #1c1c1e;
+      --solid: #242426;
+      --glass-hi: rgba(255, 255, 255, 0.08);
+      --accent: #2997ff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
+      --ok: #30d158;
+      --bad: #ff453a;
+      --warn: #ff9f0a;
+      --origin: #64d2ff;
+      --yellow: #ffd60a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --map-bg: #1c1c1e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: var(--bg-blobs), var(--bg);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       font-size: 13px;
@@ -80,19 +69,19 @@
       flex-direction: column;
       overflow: hidden;
       font-variant-numeric: tabular-nums;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     button { font-family: inherit; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     /* TOPBAR */
     header.topbar {
-      height: 58px;
+      min-height: 64px;
       flex: none;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 0 18px;
+      gap: 20px;
+      padding: 0 22px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
       z-index: 50;
@@ -100,16 +89,16 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; flex: none; }
     .logo {
-      background: linear-gradient(135deg, #2874f0, #1d5bbf);
-      color: var(--yellow);
+      background: #2874f0;
+      color: #fff;
       font-weight: 800;
       font-size: 13px;
       padding: 6px 11px;
-      border-radius: 7px;
+      border-radius: 8px;
       letter-spacing: 0.4px;
-      box-shadow: 0 2px 8px rgba(40, 116, 240, 0.35);
+      box-shadow: none;
     }
-    .brand h1 { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .brand h1 { font-size: 14px; font-weight: 650; line-height: 1.2; }
     .brand p { font-size: 11px; color: var(--muted); }
 
     .hub-search { position: relative; flex: 1; max-width: 460px; margin: 0 auto; }
@@ -118,8 +107,8 @@
       background: var(--input);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 32px 8px 36px;
+      border-radius: 11px;
+      padding: 10px 32px 10px 36px;
       font-size: 13px;
       outline: none;
       font-family: inherit;
@@ -156,7 +145,7 @@
     .btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
-      transition: all 0.15s ease; white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; white-space: nowrap;
     }
     .btn:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-1px); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
@@ -206,12 +195,12 @@
       z-index: 1;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
-    [data-theme="light"] .theme-pill { transform: translateX(100%); }
+    [data-theme="dark"] .theme-pill { transform: translateX(100%); }
 
     /* LAYOUT */
-    .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 285px 1fr 340px; }
+    .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 270px minmax(0, 1fr) 320px; }
     aside.panel {
-      background: var(--panel); overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--panel); overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
     aside.left { border-right: 1px solid var(--border); }
@@ -221,15 +210,15 @@
 
     .sec-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 9px;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
     .lbl { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 500; color: var(--muted); }
     .lbl b { color: var(--text); font-weight: 600; }
     select, input[type=text] {
       width: 100%; background: var(--input); color: var(--text); border: 1px solid var(--border);
-      border-radius: 7px; padding: 7px 9px; font-size: 12.5px; font-family: inherit; outline: none;
+      border-radius: 9px; padding: 8px 10px; font-size: 12.5px; font-family: inherit; outline: none;
       transition: border-color 0.15s, background 0.25s, color 0.25s;
     }
     select:focus, input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -241,10 +230,10 @@
 
     /* CENTER & KPIS */
     main.center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-    .kpis { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 12px 12px 0; }
+    .kpis { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 16px 16px 0; }
     .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 13px; border-top: 3px solid var(--accent); cursor: pointer;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 14px; border-top: 2px solid var(--accent); cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.25s ease;
     }
     .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -258,32 +247,24 @@
     .kpi .s { font-size: 11px; color: var(--muted); }
 
     .map-wrap {
-      flex: 1; min-height: 0; position: relative; margin: 12px;
-      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--map-bg);
+      flex: 1; min-height: 0; position: relative; margin: 14px 16px 16px;
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--map-bg);
     }
     #map, #overlay, #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
     #map { z-index: 0; background: var(--map-bg); }
     #overlay { pointer-events: none; z-index: 2; }
     #fx { pointer-events: none; z-index: 3; }
 
-    /* FUTURISTIC MAP: cool-tinted tiles, faint HUD grid, soft vignette */
+    /* Keep map labels and plotted points crisp and true to the base map. */
     .leaflet-tile-pane { transition: filter 0.4s ease; }
-    html[data-theme="dark"] .map-wrap[data-base="roadmap"] .leaflet-tile-pane {
-      filter: sepia(0.35) hue-rotate(190deg) saturate(1.9) brightness(0.92) contrast(1.08);
-    }
-    html[data-theme="light"] .map-wrap[data-base="roadmap"] .leaflet-tile-pane { filter: saturate(1.15) contrast(1.03); }
+    html[data-theme="dark"] .map-wrap[data-base="roadmap"] .leaflet-tile-pane { filter: brightness(0.72) saturate(0.7); }
+    html[data-theme="light"] .map-wrap[data-base="roadmap"] .leaflet-tile-pane { filter: none; }
     .map-wrap::after {
       content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
-      background:
-        radial-gradient(130% 110% at 50% 45%, transparent 58%, rgba(2, 6, 23, 0.38)),
-        linear-gradient(rgba(125, 180, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
-        linear-gradient(90deg, rgba(125, 180, 255, 0.045) 1px, transparent 1px) 0 0 / 56px 56px;
+      background: none;
     }
     html[data-theme="light"] .map-wrap::after {
-      background:
-        radial-gradient(130% 110% at 50% 45%, transparent 62%, rgba(15, 23, 42, 0.14)),
-        linear-gradient(rgba(40, 116, 240, 0.05) 1px, transparent 1px) 0 0 / 56px 56px,
-        linear-gradient(90deg, rgba(40, 116, 240, 0.05) 1px, transparent 1px) 0 0 / 56px 56px;
+      background: none;
     }
 
     /* HOVER TOOLTIP ON MAP */
@@ -407,11 +388,10 @@
     .iw .nav button:hover { border-color: var(--accent); color: var(--accent); }
 
     /* LIQUID GLASS */
-    :root { --glass-edge: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), inset 1px 0 0 var(--glass-lo), inset -1px 0 0 var(--glass-lo); }
+    :root { --glass-edge: inset 0 1px 0 var(--glass-hi); }
     header.topbar, aside.panel, .kpi, .dock, .map-tip, .sel-banner, .suggest, .leaflet-popup-content-wrapper {
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      backdrop-filter: blur(22px) saturate(180%);
-      background-image: linear-gradient(135deg, var(--glass-lo), transparent 45%, var(--glass-lo));
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
       box-shadow: var(--glass-edge), var(--shadow);
     }
     .leaflet-popup-content-wrapper { box-shadow: var(--glass-edge), var(--shadow) !important; }
@@ -424,10 +404,7 @@
     .card, .kpi, .map-wrap { border-radius: 16px; }
     .dock, .map-tip { border-radius: 14px; }
     .btn, .ship, .seg { border-radius: 12px; }
-    .btn.primary, .seg button.active, .theme-pill {
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 12px rgba(40, 116, 240, 0.35);
-    }
+    .btn.primary, .seg button.active, .theme-pill { box-shadow: none; }
     .map-wrap { box-shadow: var(--glass-edge), var(--shadow); }
     select option { background: var(--solid); color: var(--text); }
 
@@ -440,18 +417,14 @@
     .leaflet-bar a:hover { background-color: var(--card-hover); }
     .leaflet-control-attribution { background: var(--panel-glass) !important; color: var(--muted) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 8px 0 0 0; }
     .leaflet-control-attribution a { color: var(--accent) !important; }
-    .lg i.g {
-      width: 18px; height: 18px; border-radius: 50%;
-      background-image: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 62%);
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 0 12px 1px var(--glow, transparent);
-    }
+    .lg i.g { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9); }
 
     /* Motion */
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
     @keyframes fadein { from { opacity: 0; } }
     @keyframes drop { from { opacity: 0; transform: translate(-50%, -12px) scale(0.96); } }
     @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
-    .ship { animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .ship { animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .map-tip.show { animation: fadein 0.15s ease-out; }
     .sel-banner.show { animation: drop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .leaflet-popup-content-wrapper { animation: pop 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -460,9 +433,40 @@
     aside.panel, .list, .suggest { overscroll-behavior: contain; }
 
     @media (max-width: 1280px) {
-      .workspace { grid-template-columns: 255px 1fr 295px; }
-      .kpis { grid-template-columns: repeat(3, 1fr); }
+      .workspace { grid-template-columns: 245px minmax(0, 1fr) 290px; }
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .brand p, .status { display: none; }
+    }
+    @media (max-width: 1100px) {
+      body { overflow: auto; min-height: 100%; }
+      header.topbar { flex-wrap: wrap; padding: 12px 16px; }
+      .hub-search { order: 3; flex-basis: 100%; max-width: none; }
+      .actions { margin-left: auto; }
+      .workspace { min-height: 0; grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: minmax(650px, 1fr) auto; }
+      main.center { min-height: 650px; }
+      aside.right { grid-column: 1 / -1; max-height: 520px; border-left: 0; border-top: 1px solid var(--border); }
+      .list { min-height: 160px; }
+    }
+    @media (max-width: 680px) {
+      header.topbar { gap: 12px; }
+      .brand { min-width: 0; }
+      .brand h1 { font-size: 13px; }
+      .actions { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+      .actions .btn { flex: 1; }
+      .theme-switch { flex: none; }
+      .workspace { display: flex; flex-direction: column; }
+      aside.panel { overflow: visible; }
+      aside.left { border-right: 0; border-bottom: 1px solid var(--border); }
+      main.center { min-height: 720px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 12px 0; }
+      .kpi:last-child { grid-column: 1 / -1; }
+      .map-wrap { margin: 12px; min-height: 470px; }
+      .dock.left { left: 8px; bottom: 8px; min-width: 0; max-width: 190px; padding: 8px; }
+      .dock.right { right: 8px; bottom: 8px; padding: 8px; }
+      .dock .trow { gap: 6px; font-size: 10px; }
+      .dock.right { font-size: 10px; }
+      .seg button { padding: 5px 2px; font-size: 10px; }
+      aside.right { max-height: none; }
     }
   </style>
 </head>
@@ -537,7 +541,7 @@
 
     <div class="card">
       <div class="lbl"><span>Max points drawn</span><b id="cap-label"></b></div>
-      <input type="range" id="filter-cap" min="500" max="10000" step="500" value="3000" />
+      <input type="range" id="filter-cap" min="500" max="10000" step="500" value="1000" />
       <span style="font-size:11px;color:var(--muted);">Zoom in (&ge;13) for live Tracking ID labels.</span>
     </div>
   </aside>
@@ -548,7 +552,7 @@
       <div class="kpi" id="card-kpi-all" title="Click to show all"><div class="t">Filtered shipments</div><div class="v" id="kpi-total"></div><div class="s" id="kpi-od"></div></div>
       <div class="kpi ok" id="card-kpi-gen" style="cursor:default"><div class="t">Delivered</div><div class="v" id="kpi-del" style="color:var(--ok)"></div><div class="s" id="kpi-del-pct"></div></div>
       <div class="kpi warn" id="card-kpi-mis" title="Click to filter To be misrouted"><div class="t">To be misrouted</div><div class="v" id="kpi-mis" style="color:var(--warn)"></div><div class="s" id="kpi-same"></div></div>
-      <div class="kpi bad" style="cursor:default"><div class="t">Fake flag</div><div class="v" id="kpi-fake" style="color:var(--bad)"></div><div class="s" id="kpi-fake-pct"></div></div>
+      <div class="kpi" title="Based on presence of a prior delivered-hub record" style="cursor:default"><div class="t">Prior hub history</div><div class="v" id="kpi-history"></div><div class="s" id="kpi-history-pct"></div></div>
       <div class="kpi yel"><div class="t">Avg distance</div><div class="v" id="kpi-dist"></div><div class="s" id="kpi-med"></div></div>
     </div>
 
@@ -612,6 +616,9 @@ const META = RAW.meta, ROWS = RAW.rows;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MIS = 'To be misrouted', SAME = 'To be delivered by same hub';
+const INDIA = [[6.5, 68], [37.5, 97.5]];
+const validMapCoord = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) &&
+  lat >= INDIA[0][0] && lat <= INDIA[1][0] && lng >= INDIA[0][1] && lng <= INDIA[1][1];
 
 let filtered = [];
 let drawList = [];
@@ -730,7 +737,7 @@ function applyFilters(autoFit) {
   $('cap-label').textContent = fmt(+el.cap.value);
 
   filtered = [];
-  let del = 0, mis = 0, same = 0, od = 0, dsum = 0, fake = 0;
+  let del = 0, mis = 0, same = 0, od = 0, dsum = 0, historyFound = 0;
   const dvals = [], hubs = new Map(), dates = new Map();
 
   for (let i = 0; i < ROWS.length; i++) {
@@ -750,7 +757,7 @@ function applyFilters(autoFit) {
     if (d) { del++; dates.set(d, (dates.get(d) || 0) + 1); }
     const a = META.acts[r[2]];
     if (a === MIS) mis++; else if (a === SAME) same++;
-    if (r[1] === 1) fake++;
+    if (r[1] === 1) historyFound++;
     if (r[6] !== null && r[8] !== null) od++;
     if (r[10] !== null) { dsum += r[10]; dvals.push(r[10]); }
     const hn = META.marked_hubs[r[4]];
@@ -761,10 +768,11 @@ function applyFilters(autoFit) {
   setNum('kpi-total', n);   $('kpi-od').textContent = `${fmt(od)} with origin + dest`;
   setNum('kpi-del', del);   $('kpi-del-pct').textContent = pct(del) + ' of filtered';
   setNum('kpi-mis', mis);   $('kpi-same').textContent = `${fmt(same)} by same hub`;
-  setNum('kpi-fake', fake); $('kpi-fake-pct').textContent = pct(fake) + ' of filtered';
+  setNum('kpi-history', historyFound); $('kpi-history-pct').textContent = pct(historyFound) + ' with prior history';
   dvals.sort((a, b) => a - b);
   $('kpi-dist').textContent = (dvals.length ? dsum / dvals.length : 0).toFixed(1) + ' km';
-  $('kpi-med').textContent = 'Median ' + (dvals.length ? dvals[dvals.length >> 1] : 0).toFixed(2) + ' km';
+  const median = dvals.length ? (dvals.length % 2 ? dvals[dvals.length >> 1] : (dvals[dvals.length / 2 - 1] + dvals[dvals.length / 2]) / 2) : 0;
+  $('kpi-med').textContent = 'Median ' + median.toFixed(2) + ' km';
   $('status-text').textContent = `${fmt(n)} / ${fmt(ROWS.length)} shipments`;
   $('slice-tag').textContent = el.gm.value !== 'ALL' ? META.gms[+el.gm.value] : 'All zones';
   $('list-count').textContent = fmt(Math.min(n, 80)) + (n > 80 ? ` of ${fmt(n)}` : '');
@@ -790,7 +798,7 @@ function buildDrawList(autoFit) {
   const heatStep = n > 20000 ? Math.ceil(n / 20000) : 1;
   for (let k = 0; k < n; k++) {
     const r = ROWS[filtered[k]];
-    const hasO = r[6] !== null && r[7] !== null, hasD = r[8] !== null && r[9] !== null;
+    const hasO = validMapCoord(r[6], r[7]), hasD = validMapCoord(r[8], r[9]);
     if (k % heatStep === 0 && (hasD || hasO)) {
       const u = hasD ? unit(r[8], r[9]) : unit(r[6], r[7]);
       heatPts.push(u[0], u[1], r[1] === 1 ? 1 : 0.6);
@@ -870,7 +878,7 @@ function dot(x, y, rad, fill, stroke, lw = 1.2) {
 }
 /* Neon orb markers: pre-rendered halo + glass body + glyph, anchored at their centre.
    Customer = circle, hub = hexagon. */
-const pinCache = {}, GLOW = 2.6, glowSz = sz => Math.ceil(sz * GLOW);
+const pinCache = {}, GLOW = 1.6, glowSz = sz => Math.ceil(sz * GLOW);
 function pinSprite(type, sz) {
   const col = { hub: COL.origin, del: COL.ok, pend: COL.accent, mis: COL.warn }[type];
   const d = window.devicePixelRatio || 1, key = type + sz + col + d;
@@ -878,8 +886,8 @@ function pinSprite(type, sz) {
   const S = glowSz(sz), c = document.createElement('canvas'); c.width = c.height = S * d;
   const g = c.getContext('2d'); g.scale(d, d);
   const m = S / 2, r = sz / 2 - 1;
-  const halo = g.createRadialGradient(m, m, r * 0.5, m, m, m);
-  halo.addColorStop(0, col + '55'); halo.addColorStop(0.5, col + '18'); halo.addColorStop(1, col + '00');
+  const halo = g.createRadialGradient(m, m, r * 0.6, m, m, m);
+  halo.addColorStop(0, col + '30'); halo.addColorStop(0.5, col + '0c'); halo.addColorStop(1, col + '00');
   g.fillStyle = halo; g.fillRect(0, 0, S, S);
   g.beginPath();
   if (type === 'hub') {
@@ -952,7 +960,7 @@ function draw() {
   }
 
   const z = map.getZoom(), cSz = pinSz(z), hSz = cSz + 4;
-  const lblBg = dark ? 'rgba(15,22,35,.88)' : 'rgba(255,255,255,.92)', placed = [], hubLbl = new Map(), custLbl = [];
+  const lblBg = dark ? 'rgba(15,22,35,.88)' : 'rgba(255,255,255,.92)', placed = [], hubLbl = new Map(), hubPositions = new Set(), custLbl = [];
   const tryLabel = (x, y, text, bg, fg) => {
     ctx.font = '600 10.5px "JetBrains Mono", monospace';
     const bw = ctx.measureText(text).width + 10, x0 = x - bw / 2, y0 = y + hSz * 0.6 + 2;
@@ -971,6 +979,9 @@ function draw() {
     for (const it of drawList) {
       if (!it.o) continue; const p = px(it.o);
       if (!inView(p[0], p[1])) continue;
+      const key = it.o[0].toFixed(5) + ',' + it.o[1].toFixed(5);
+      if (hubPositions.has(key)) continue;
+      hubPositions.add(key);
       drawPin(p[0], p[1], 'hub', hSz);
       const hi = ROWS[it.i][4];
       if (z >= 6 && !hubLbl.has(hi)) hubLbl.set(hi, p);
@@ -984,7 +995,7 @@ function draw() {
   // Hover ring
   if (hovered && hovered.i !== selected) {
     const r = ROWS[hovered.i];
-    const u = hovered.role === 'Marked Hub' ? (r[6] !== null ? unit(r[6], r[7]) : null) : (r[8] !== null ? unit(r[8], r[9]) : null);
+    const u = hovered.role === 'Marked Hub' ? (validMapCoord(r[6], r[7]) ? unit(r[6], r[7]) : null) : (validMapCoord(r[8], r[9]) ? unit(r[8], r[9]) : null);
     if (u) {
       const p = px(u), sz = pinSz(z) + (hovered.role === 'Marked Hub' ? 4 : 0);
       dot(p[0], p[1], sz * 0.78, 'rgba(255,255,255,0.14)', 'rgba(255,255,255,.95)', 1.8);
@@ -1001,7 +1012,7 @@ function fxLoop(t) {
   if (selected < 0 || !map) return;
   const v = view(), px = u => [u[0] * v.ws - v.ox, u[1] * v.ws - v.oy];
   const r = ROWS[selected], T = REDUCE ? 0 : t;
-  const o = r[6] !== null ? px(unit(r[6], r[7])) : null, d = r[8] !== null ? px(unit(r[8], r[9])) : null;
+  const o = validMapCoord(r[6], r[7]) ? px(unit(r[6], r[7])) : null, d = validMapCoord(r[8], r[9]) ? px(unit(r[8], r[9])) : null;
   const type = META.acts[r[2]] === MIS ? 'mis' : (r[5] ? 'del' : 'pend');
   const dc = { mis: COL.warn, del: COL.ok, pend: COL.accent }[type];
   if (o && d) {
@@ -1063,8 +1074,8 @@ function infoHTML(r) {
       <span>Marked hub</span><span>${esc(META.marked_hubs[r[4]])}</span>
       <span>Past hub</span><span>${esc(META.past_hubs[r[3]] || 'Same / None')}</span>
       <span>Distance</span><span><b>${r[10] !== null ? r[10] + ' km' : 'N/A'}</b></span>
-      <span>Hub coords</span><span>${r[6] !== null ? r[6] + ', ' + r[7] : 'Missing'}</span>
-      <span>Cust coords</span><span>${r[8] !== null ? r[8] + ', ' + r[9] : 'Missing'}</span>
+      <span>Hub coords</span><span>${validMapCoord(r[6], r[7]) ? r[6] + ', ' + r[7] : 'Unavailable / outside map'}</span>
+      <span>Cust coords</span><span>${validMapCoord(r[8], r[9]) ? r[8] + ', ' + r[9] : 'Unavailable / outside map'}</span>
       <span>GM / RM / AM</span><span>${esc(META.gms[r[11]])} / ${esc(META.rms[r[12]])} / ${esc(META.ams[r[13]])}</span>
     </div>
     <div class="nav">
@@ -1076,7 +1087,7 @@ function infoHTML(r) {
 
 function selectShipment(idx, fly) {
   const r = ROWS[idx];
-  const o = r[6] !== null ? [r[6], r[7]] : null, d = r[8] !== null ? [r[8], r[9]] : null;
+  const o = validMapCoord(r[6], r[7]) ? [r[6], r[7]] : null, d = validMapCoord(r[8], r[9]) ? [r[8], r[9]] : null;
   const at = d || o;
   if (map && at) {
     if (fly) {
@@ -1240,13 +1251,17 @@ document.querySelectorAll('#type-seg button').forEach(b => b.onclick = () => {
 });
 $('btn-fit').onclick = () => {
   const pts = [];
-  drawList.forEach(it => { const r = ROWS[it.i]; if (r[6] !== null) pts.push([r[6], r[7]]); if (r[8] !== null) pts.push([r[8], r[9]]); });
+  filtered.forEach(i => {
+    const r = ROWS[i];
+    if (validMapCoord(r[6], r[7])) pts.push([r[6], r[7]]);
+    if (validMapCoord(r[8], r[9])) pts.push([r[8], r[9]]);
+  });
   fitTo(pts);
 };
 $('btn-reset').onclick = () => {
   el.search.value = '';
   el.act.value = el.gm.value = el.rm.value = el.am.value = el.mh.value = el.ph.value = el.date.value = 'ALL';
-  refreshHierarchy(); el.dmin.value = 0; el.dmax.value = META.max_dist; el.cap.value = 3000;
+  refreshHierarchy(); el.dmin.value = 0; el.dmax.value = META.max_dist; el.cap.value = 1000;
   hubIn.value = ''; $('hub-search').classList.remove('has-val');
   clearSelection();
   applyFilters(true);
@@ -1284,7 +1299,6 @@ function applyBase() {
   }
 }
 function initMap() {
-  const INDIA = [[6.5, 68], [37.5, 97.5]];
   map = L.map('map', { center: [22.5, 82.5], zoom: 5, minZoom: 5, maxBounds: INDIA, maxBoundsViscosity: 1, zoomAnimation: false, closePopupOnClick: false,
     zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 100, wheelDebounceTime: 12 });
   popup = L.popup({ maxWidth: 360 });
@@ -1311,7 +1325,7 @@ function initMap() {
 }
 
 /* ---------- BOOT ---------- */
-setTheme(localStorage.getItem('wsoc-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+setTheme(localStorage.getItem('wsoc-theme') || 'light');
 refreshHierarchy();
 applyFilters(false);
 initMap();
